@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\poch}[3]{(#1;#2)_{#3}}
+
+\title{Watson's summation and cyclotomic congruences\\ for truncated Appell sums}
+\author{Sumit Kumar Jha\\[2pt]
+\small Plot No.~78, Jal Shakti Vihar, Phase II, Greater Noida, Uttar Pradesh, India\\
+\small \texttt{sumitkumarjha75@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ni conjectured that a certain truncated double $q$-hypergeometric sum, a $q$-analogue of a truncated Appell series, is divisible by the square of the $n$th cyclotomic polynomial $\Phi_n(q)$ whenever $n\equiv3\pmod4$. We prove this for a one-parameter family of sums containing Ni's. The proof evaluates a deformed version of the sum exactly, using the terminating $q$-Chu--Vandermonde and $q$-Watson summations, and then compares the deformation with the original sum at roots of unity. For $n\equiv1\pmod4$ the same method gives an explicit closed expression for the sum modulo $\Phi_n(q)^2$. Letting $q\to1$ yields supercongruences modulo $p^2$ for double hypergeometric sums, together with two weighted versions.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Truncated Appell series; cyclotomic congruence; $q$-Watson summation; $q$-Chu--Vandermonde summation; supercongruence.
+
+\noindent\textbf{MSC 2020.} Primary 33D15; Secondary 11A07, 11B65.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Notation}
+For an integer $k\ge0$ and indeterminates $x$, $Q$, the \emph{$q$-Pochhammer symbol} is the finite product
+\begin{equation}\label{eq:poch}
+\poch xQk=\prod_{h=0}^{k-1}(1-xQ^h),\qquad\poch{x_1,\dots,x_t}Qk=\prod_{\nu=1}^t\poch{x_\nu}Qk ,
+\end{equation}
+with the empty product equal to $1$. We write $\Phi_n(q)$ for the $n$th cyclotomic polynomial, the monic polynomial whose roots are the primitive $n$th roots of unity.
+
+Throughout, $n\ge3$ is an odd integer, and we put
+\[
+m=\frac{n-1}2,\qquad Q=q^2 .
+\]
+The sum studied in this paper is
+\begin{equation}\label{eq:S}
+S_m(q,c)=\sum_{i=0}^m\sum_{j=0}^m\frac{\poch qQ{i+j}\,\poch qQi\,\poch{c,-c}Qj}{\poch QQi^2\,\poch QQj\,\poch{c^2}Qj\,\poch{-Q}Qj}\,Q^{i+j},
+\end{equation}
+in which $q$ and $c$ are independent indeterminates.
+
+\emph{Congruences.} The sums we consider are rational functions of $q$ whose denominators are not divisible by $\Phi_n(q)$. To make congruences between such functions precise, let
+\[
+R_n=\Bigl\{\frac{f(q)}{g(q)}:\ f,g\in\Q(c)[q],\ \Phi_n(q)\nmid g(q)\Bigr\},
+\]
+the ring of rational functions whose denominator is prime to $\Phi_n$. For $A,B\in R_n$ and $t\ge1$, we write $A\equiv B\pmod{\Phi_n(q)^t}$ when $A-B\in\Phi_n(q)^tR_n$. Since $\Phi_n$ has simple roots, $A\equiv0\pmod{\Phi_n(q)^2}$ holds exactly when $A$ and its derivative $dA/dq$ both vanish at every primitive $n$th root of unity. When $c$ is later replaced by a function of $q$, we check separately that the denominators remain prime to $\Phi_n(q)$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:3mod4}
+If $n\equiv3\pmod4$, then
+\begin{equation}\label{eq:thm1}
+S_m(q,c)\equiv0\pmod{\Phi_n(q)^2}.
+\end{equation}
+\end{theorem}
+
+Two specializations are worth recording. For $c=q$ we have $\poch{c^2}Qj=\poch QQj$, and \eqref{eq:thm1} becomes
+\begin{equation}\label{eq:ni}
+\sum_{i,j=0}^m\frac{(q;q^2)_{i+j}(q;q^2)_i(q,-q;q^2)_j}{(q^2;q^2)_i^2(q^2;q^2)_j^2(-q^2;q^2)_j}\,q^{2i+2j}\equiv0\pmod{\Phi_n(q)^2},
+\end{equation}
+which is the congruence conjectured by Ni \cite[Conjecture~3.1]{Ni}. For $c=0$, using $\poch QQj\poch{-Q}Qj=(q^4;q^4)_j$, it becomes
+\begin{equation}\label{eq:c0}
+\sum_{i,j=0}^m\frac{(q;q^2)_{i+j}(q;q^2)_i}{(q^2;q^2)_i^2(q^4;q^4)_j}\,q^{2i+2j}\equiv0\pmod{\Phi_n(q)^2}.
+\end{equation}
+In both cases the denominators are prime to $\Phi_n(q)$. The factors of the form $1-q^d$ have $d$ even and $2\le d\le4m=2n-2$; the only multiple of $n$ in that range is $n$ itself, which is odd, so $n\nmid d$. The factors of the form $1+q^d$ never vanish at an $n$th root of unity, because $n$ is odd.
+
+For $n\equiv1\pmod4$ the sum need not vanish, but it has an explicit value modulo $\Phi_n(q)^2$. Write $m=2r$, so $r=(n-1)/4$, and define
+\begin{align}
+E_m(q,c)&=q^m\,\frac{\poch qQm\,\poch Q{Q^2}r}{\poch QQm\,\poch{q^{4-2n}}{Q^2}r\,\poch{c^2Q}{Q^2}r}\prod_{h=0}^{r-1}\bigl(c^2-q^{4-2n+4h}\bigr),\label{eq:E}\\
+L_m(q,c)&=m+\sum_{h=0}^{m-1}\frac{q^{2h+1}}{1-q^{2h+1}}+2\sum_{h=0}^{r-1}\Bigl(\frac{q^{4h+4}}{1-q^{4h+4}}-\frac{q^{4h+4}}{c^2-q^{4h+4}}\Bigr).\label{eq:L}
+\end{align}
+Negative powers of $q$ are allowed; all these expressions are rational functions of $q$ and $c$. Every factor in their denominators either involves $c$ or has the form $1-q^d$ with $d\not\equiv0\pmod n$ (for $\poch{q^{4-2n}}{Q^2}r$ the exponents are $\equiv4+4h\pmod n$ with $4\le4+4h\le n-1$). Hence $E_m,L_m\in R_n$.
+
+\begin{theorem}\label{thm:1mod4}
+If $n\equiv1\pmod4$ and $n\ge5$, then
+\begin{equation}\label{eq:thm2}
+S_m(q,c)\equiv E_m(q,c)\bigl(1+(1-q^{-n})L_m(q,c)\bigr)\pmod{\Phi_n(q)^2}.
+\end{equation}
+\end{theorem}
+
+Since $1-q^{-n}$ is divisible by $\Phi_n(q)$, Theorem~\ref{thm:1mod4} says in particular that $S_m(q,c)\equiv E_m(q,c)\pmod{\Phi_n(q)}$; the term involving $L_m$ is the correction needed to go one step further.
+
+\begin{remark}\label{rem:ni}
+For $c=q$, the factors $c^2-q^{4-2n+4h}=q^2(1-q^{2-2n+4h})$ and $c^2-q^{4h+4}$ in \eqref{eq:E}--\eqref{eq:L} are prime to $\Phi_n(q)$, so Theorem~\ref{thm:1mod4} applies to Ni's sum. Modulo $\Phi_n(q)$ it gives
+\[
+S_m(q,q)\equiv E_m(q,q)\equiv q^{3(n-1)/4}\frac{(q^2;q^4)_r^2}{(q^4;q^4)_r^2}\pmod{\Phi_n(q)},
+\]
+in agreement with the value given by Ni \cite[Theorem~1.2]{Ni} for $n\equiv1\pmod4$. (We do not prove the second congruence here; the accompanying scripts confirm it for $n=5,9,13,17$.)
+\end{remark}
+
+Letting $q\to1$ in Theorem~\ref{thm:3mod4} gives ordinary supercongruences. We use the rising factorial
+\[
+(x)_k=x(x+1)\cdots(x+k-1),\qquad(x)_0=1,
+\]
+and write $\Z_{(p)}$ for the ring of rational numbers whose denominator is prime to $p$. For a prime $p$, congruences modulo $p^2$ are taken in $\Z_{(p)}$.
+
+\begin{corollary}\label{cor:p2}
+Let $p\equiv3\pmod4$ be prime, $m=(p-1)/2$, and $1\le s\le m+1$ an integer. Then
+\begin{equation}\label{eq:cor}
+\sum_{i,j=0}^m\frac{(\frac12)_{i+j}(\frac12)_i(\frac s2)_j}{(i!)^2\,j!\,(s)_j}\equiv0\pmod{p^2}.
+\end{equation}
+\end{corollary}
+
+Section~\ref{sec:weighted} adds two weighted versions of \eqref{eq:cor}, obtained by differentiating once and twice before letting $q\to1$ (Corollaries~\ref{cor:w1} and~\ref{cor:w2}).
+
+\subsection{Idea of the proof}
+We insert an auxiliary parameter $a$ into the sum, obtaining a function $F_m(a,q,c)$ with $F_m(1,q,c)=S_m(q,c)$. At $a=q^{-n}$ the double sum collapses: the inner sum is a terminating $q$-Chu--Vandermonde sum, and the outer sum is then a terminating $q$-Watson sum, which vanishes when $m$ is odd (Lemma~\ref{lem:exact}). At a primitive $n$th root of unity $\zeta$ we have $\zeta^{-n}=1$, so the two values $a=q^{-n}$ and $a=1$ meet. A second calculation, valid near $a=1$ at $q=\zeta$, controls the first derivative in $a$ (Lemma~\ref{lem:root}). Combining the two calculations controls both the value and the first derivative of $S_m$ at $\zeta$, which is exactly what a congruence modulo $\Phi_n(q)^2$ requires.
+
+%======================================================================
+\section{Two terminating summations}\label{sec:sums}
+%======================================================================
+
+We use two classical summation formulas for terminating basic hypergeometric series, which are $q$-analogues of results in Bailey's book \cite{Bailey}; see \cite[Appendix~II]{GR} and \cite[\S17.7]{DLMF}. Both are identities of rational functions in their parameters. For an integer $M\ge0$, the \emph{$q$-Chu--Vandermonde summation} is
+\begin{equation}\label{eq:qCV}
+\sum_{k=0}^M\frac{\poch{Q^{-M},b}Qk}{\poch{Q,C}Qk}\,Q^k=b^M\,\frac{\poch{C/b}QM}{\poch CQM}.
+\end{equation}
+\emph{Andrews' terminating $q$-Watson summation} is
+\begin{equation}\label{eq:qW}
+\sum_{k=0}^M\frac{\poch{Q^{-M},A^2Q^{M+1},c,-c}Qk}{\poch{Q,AQ,-AQ,c^2}Qk}\,Q^k=
+\begin{cases}0,&M\text{ odd},\\[4pt]
+\displaystyle c^M\,\frac{\poch Q{Q^2}{M/2}\,\poch{A^2Q^2/c^2}{Q^2}{M/2}}{\poch{A^2Q^2,c^2Q}{Q^2}{M/2}},&M\text{ even}.\end{cases}
+\end{equation}
+For $M=2r$ the numerator can be written without negative powers of $c$:
+\begin{equation}\label{eq:poly}
+c^{2r}\poch{A^2Q^2/c^2}{Q^2}r=\prod_{h=0}^{r-1}\bigl(c^2-A^2Q^{2h+2}\bigr).
+\end{equation}
+
+%======================================================================
+\section{The deformation}\label{sec:deform}
+%======================================================================
+
+Introduce an auxiliary parameter $a$ and set
+\begin{equation}\label{eq:F}
+F_m(a,q,c)=\sum_{i=0}^m\sum_{j=0}^m\frac{\poch{aq}Q{i+j}\,\poch qQi\,\poch{c,-c}Qj}{\poch QQi^2\,\poch QQj\,\poch{c^2}Qj\,\poch{-aQ}Qj}\,Q^{i+j}.
+\end{equation}
+Only two factors depend on $a$, and $F_m(1,q,c)=S_m(q,c)$.
+
+\begin{lemma}[Exact evaluation at $a=q^{-n}$]\label{lem:exact}
+As rational functions of $q$ and $c$,
+\begin{equation}\label{eq:exact}
+F_m(q^{-n},q,c)=\begin{cases}0,&m\text{ odd},\\E_m(q,c),&m\text{ even},\end{cases}
+\end{equation}
+with $E_m$ as in \eqref{eq:E}.
+\end{lemma}
+
+\begin{proof}
+Since $n=2m+1$ we have $q^{1-n}=Q^{-m}$, so at $a=q^{-n}$ the first factor of \eqref{eq:F} splits as
+\[
+\poch{Q^{-m}}Q{i+j}=\poch{Q^{-m}}Qj\,\poch{Q^{j-m}}Qi .
+\]
+For fixed $j$ the factor $\poch{Q^{j-m}}Qi$ vanishes for $i>m-j$, so the sum over $i$ stops at $m-j$. It is the case $M=m-j$, $b=q$, $C=Q$ of \eqref{eq:qCV}:
+\begin{equation}\label{eq:inner}
+\sum_{i=0}^{m-j}\frac{\poch{Q^{j-m},q}Qi}{\poch QQi^2}\,Q^i=q^{m-j}\,\frac{\poch qQ{m-j}}{\poch QQ{m-j}} .
+\end{equation}
+Reversing the order of the factors in the finite products gives
+\begin{equation}\label{eq:reverse}
+q^{m-j}\,\frac{\poch qQ{m-j}}{\poch QQ{m-j}}=q^m\,\frac{\poch qQm}{\poch QQm}\cdot\frac{\poch{Q^{-m}}Qj}{\poch{q^{2-n}}Qj}.
+\end{equation}
+Substituting into \eqref{eq:F} and using $-aQ=-q^{2-n}$,
+\begin{equation}\label{eq:single}
+F_m(q^{-n},q,c)=q^m\,\frac{\poch qQm}{\poch QQm}\sum_{j=0}^m\frac{\poch{Q^{-m},q^{1-n},c,-c}Qj}{\poch{Q,q^{2-n},-q^{2-n},c^2}Qj}\,Q^j .
+\end{equation}
+The sum on the right is the left side of \eqref{eq:qW} with $M=m$ and $A=q^{-n}$; indeed $AQ=q^{2-n}$ and $A^2Q^{m+1}=q^{-2n+2m+2}=q^{1-n}$. It vanishes for odd $m$. For even $m=2r$, \eqref{eq:qW} together with \eqref{eq:poly} (where $A^2Q^{2h+2}=q^{4-2n+4h}$) gives exactly $E_m(q,c)$.
+\end{proof}
+
+For the rest of this section let $\zeta$ be a primitive $n$th root of unity and put $Q=\zeta^2$. Then
+\[
+Q^{-m}=\zeta^{-2m}=\zeta^{1-n}=\zeta .
+\]
+Define, for an indeterminate $a$,
+\begin{align}
+P_m(a)&=\frac{a^m\zeta^m\,\poch{\zeta/a}Qm}{\poch QQm},\label{eq:P}\\
+W_m(a,c)&=\sum_{j=0}^m\frac{\poch{\zeta,a^2\zeta,c,-c}Qj}{\poch{Q,aQ,-aQ,c^2}Qj}\,Q^j .\label{eq:W}
+\end{align}
+The sum $W_m$ is the left side of \eqref{eq:qW} with $M=m$ and $A=a$, because $Q^{-m}=\zeta$ and $a^2Q^{m+1}=a^2\zeta^{2m+2}=a^2\zeta$.
+
+\begin{lemma}[Behaviour near $a=1$ at a root of unity]\label{lem:root}
+The functions $a\mapsto F_m(a,\zeta,c)$ and $a\mapsto P_m(a)W_m(a,c)$ have the same value and the same first derivative at $a=1$.
+\end{lemma}
+
+\begin{proof}
+Write $\poch{a\zeta}Q{i+j}=\poch{a\zeta}Qj\,\poch{a\zeta Q^j}Qi$ in \eqref{eq:F} (with $q=\zeta$). Since $\poch\zeta Qi=\poch{Q^{-m}}Qi$, the inner sum over $i$ is the case $M=m$, $b=a\zeta Q^j$, $C=Q$ of \eqref{eq:qCV}:
+\[
+\sum_{i=0}^m\frac{\poch{\zeta,a\zeta Q^j}Qi}{\poch QQi^2}\,Q^i=\frac{(a\zeta Q^j)^m\,\poch{Q/(a\zeta Q^j)}Qm}{\poch QQm}.
+\]
+Reversing products gives
+\begin{equation}\label{eq:shift}
+\poch{Q/(a\zeta Q^j)}Qm=\poch{\zeta/a}Qm\,\frac{\zeta^j\,\poch{a\zeta}Qj}{\poch{aQ}Qj},
+\end{equation}
+and $Q^{jm}\zeta^j=\zeta^{j(2m+1)}=1$. Hence
+\begin{equation}\label{eq:PH}
+F_m(a,\zeta,c)=P_m(a)H_m(a,c),\qquad
+H_m(a,c)=\sum_{j=0}^m\frac{\poch{a\zeta}Qj^2\,\poch{c,-c}Qj}{\poch{Q,aQ,-aQ,c^2}Qj}\,Q^j .
+\end{equation}
+The sums $H_m$ and $W_m$ differ only in their numerators, $\poch{a\zeta}Qj^2$ versus $\poch\zeta Qj\poch{a^2\zeta}Qj$. Factor by factor,
+\[
+(1-ax)^2-(1-x)(1-a^2x)=x(a-1)^2,
+\]
+and so, expanding the products,
+\begin{equation}\label{eq:sq}
+\poch{a\zeta}Qj^2-\poch\zeta Qj\,\poch{a^2\zeta}Qj\in(a-1)^2\,\Q(\zeta)[a].
+\end{equation}
+The denominators of $H_m$ and $W_m$ do not vanish at $a=1$: the factors $1\pm Q^k=1\pm\zeta^{2k}$ have $1\le k\le m<n$, and $n$ is odd. Therefore $H_m(a,c)-W_m(a,c)$ is divisible by $(a-1)^2$ near $a=1$, so $H_m$ and $W_m$ have the same value and first derivative there. With \eqref{eq:PH} this proves the lemma.
+\end{proof}
+
+%======================================================================
+\section{Proofs of Theorems~\ref{thm:3mod4} and~\ref{thm:1mod4}}\label{sec:proofs}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:3mod4}]
+Here $m=(n-1)/2$ is odd. By \eqref{eq:qW}, $W_m(a,c)=0$ identically in $a$, so Lemma~\ref{lem:root} gives
+\begin{equation}\label{eq:zero1}
+F_m(1,\zeta,c)=0,\qquad\frac{\partial F_m}{\partial a}(1,\zeta,c)=0 .
+\end{equation}
+Lemma~\ref{lem:exact} gives the identity $F_m(q^{-n},q,c)=0$ of rational functions. Differentiating it with respect to $q$, with $c$ fixed, gives
+\[
+\frac{\partial F_m}{\partial q}(q^{-n},q,c)-nq^{-n-1}\frac{\partial F_m}{\partial a}(q^{-n},q,c)=0 .
+\]
+At $q=\zeta$ we have $\zeta^{-n}=1$, so by \eqref{eq:zero1} also $\partial F_m/\partial q\,(1,\zeta,c)=0$. Since $S_m(q,c)=F_m(1,q,c)$, this says
+\[
+S_m(\zeta,c)=0,\qquad\frac{d}{dq}S_m(q,c)\Big|_{q=\zeta}=0 .
+\]
+This holds for every primitive $n$th root of unity $\zeta$. The denominators in \eqref{eq:S} do not vanish at these roots (over $\Q(c)$), so $S_m(q,c)$ is divisible by $\Phi_n(q)^2$ in $R_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1mod4}]
+Now $m=2r$ is even. By \eqref{eq:qW} and \eqref{eq:poly} with $A=a$,
+\begin{equation}\label{eq:Wclosed}
+W_m(a,c)=\frac{\poch Q{Q^2}r}{\poch{a^2Q^2,c^2Q}{Q^2}r}\prod_{h=0}^{r-1}\bigl(c^2-a^2Q^{2h+2}\bigr).
+\end{equation}
+The logarithmic derivative in $a$ of $P_m(a)W_m(a,c)$ at $a=1$ is computed factor by factor from \eqref{eq:P} and \eqref{eq:Wclosed}:
+\[
+m+\sum_{h=0}^{m-1}\frac{\zeta^{2h+1}}{1-\zeta^{2h+1}}+2\sum_{h=0}^{r-1}\Bigl(\frac{Q^{2h+2}}{1-Q^{2h+2}}-\frac{Q^{2h+2}}{c^2-Q^{2h+2}}\Bigr)=L_m(\zeta,c).
+\]
+Also $P_m(1)W_m(1,c)=F_m(1,\zeta,c)=E_m(\zeta,c)$, by Lemma~\ref{lem:root} and by Lemma~\ref{lem:exact} evaluated at $q=\zeta$ (where $\zeta^{-n}=1$). Hence Lemma~\ref{lem:root} gives
+\begin{equation}\label{eq:deriv}
+\frac{\partial F_m}{\partial a}(1,\zeta,c)=E_m(\zeta,c)\,L_m(\zeta,c).
+\end{equation}
+
+Now expand $F_m$ in its first argument about $a_0=q^{-n}$. Since $F_m$ is a rational function of $a$ whose denominator $\prod_j\poch{-aQ}Qj$ does not vanish at $a=1$ or at $a=a_0$ when $q$ is a primitive $n$th root of unity, Taylor's formula with remainder gives
+\[
+S_m(q,c)=F_m(1,q,c)=F_m(a_0,q,c)+(1-a_0)\frac{\partial F_m}{\partial a}(a_0,q,c)+(1-a_0)^2\,X(q,c)
+\]
+with $X\in R_n$. As $1-a_0=1-q^{-n}$ is divisible by $\Phi_n(q)$, the last term is $0$ modulo $\Phi_n(q)^2$. The first term is $E_m(q,c)$ by Lemma~\ref{lem:exact}. In the middle term, $\partial F_m/\partial a\,(q^{-n},q,c)$ and $E_m(q,c)L_m(q,c)$ are elements of $R_n$ that agree at every primitive $n$th root of unity by \eqref{eq:deriv}; so they are congruent modulo $\Phi_n(q)$, and after multiplication by $1-q^{-n}$ they are congruent modulo $\Phi_n(q)^2$. This gives \eqref{eq:thm2}.
+\end{proof}
+
+%======================================================================
+\section{Ordinary and weighted hypergeometric congruences}\label{sec:weighted}
+%======================================================================
+
+Throughout this section $p\equiv3\pmod4$ is prime, $m=(p-1)/2$, $1\le s\le m+1$, and
+\[
+A_{i,j}(s)=\frac{(\frac12)_{i+j}(\frac12)_i(\frac s2)_j}{(i!)^2\,j!\,(s)_j}.
+\]
+We use the \emph{$q$-integers} $[d]_q=(1-q^d)/(1-q)=1+q+\dots+q^{d-1}$, so that $[d]_1=d$.
+
+\subsection{The specialization \texorpdfstring{$c=q^s$}{c = q\^{}s}}
+Take $n=p$ in Theorem~\ref{thm:3mod4} and put $c=q^s$. Since
+\[
+\poch{q^s,-q^s}Qj=(q^{2s};q^4)_j,\qquad\poch QQj\poch{-Q}Qj=(q^4;q^4)_j,
+\]
+the $(i,j)$th term of $S_m(q,q^s)$ becomes
+\begin{equation}\label{eq:T}
+T_{i,j}(q,s)=q^{2i+2j}\,\frac{(q;q^2)_{i+j}\,(q;q^2)_i\,(q^{2s};q^4)_j}{(q^2;q^2)_i^2\,(q^4;q^4)_j\,(q^{2s};q^2)_j}.
+\end{equation}
+The denominator factors are $1-q^d$ with $d\in\{2,4,\dots,2i\}$, $d\in\{4,8,\dots,4j\}$ and $d\in\{2s,2s+2,\dots,2(s+j-1)\}$. None of these $d$ is divisible by $p$: $i,j\le m<p$, $p$ is odd, and $s+j-1\le2m=p-1$. So the specialization is allowed, and
+\begin{equation}\label{eq:G}
+G(q):=\sum_{i,j=0}^mT_{i,j}(q,s)\equiv0\pmod{\Phi_p(q)^2}.
+\end{equation}
+
+In each $T_{i,j}$, the numerator and the denominator contain the same number, $2i+2j$, of factors of the form $1-q^d$. Dividing each factor by $1-q$ writes $T_{i,j}$ as $q^{2i+2j}$ times a ratio of $q$-integers. Each denominator $q$-integer $[d]_q$ has $p\nmid d$, and so it is a product of cyclotomic polynomials $\Phi_e(q)$ with $e\mid d$, $e>1$; none of them is $\Phi_p$, and $[d]_1=d$ is prime to $p$. Putting the sum $G$ over the common denominator $\Delta(q)$, the product of these $q$-integers, we get $G=N/\Delta$ with $N\in\Z[q]$. By \eqref{eq:G}, $\Phi_p(q)^2$ divides $N(q)$ in $\Q[q]$, and since $\Phi_p^2$ is monic with integer coefficients the quotient $N/\Phi_p^2$ lies in $\Z[q]$. So
+\begin{equation}\label{eq:GH}
+G(q)=\Phi_p(q)^2\,H(q),\qquad H=\frac{N/\Phi_p^2}{\Delta},\qquad\Delta(1)\in\Z\setminus p\Z .
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{cor:p2}]
+Let $q\to1$. After division by $(1-q)^k$, the five products in \eqref{eq:T} tend to
+\[
+\begin{gathered}
+(q;q^2)_k\to2^k(\tfrac12)_k,\qquad(q^2;q^2)_k\to2^kk!,\qquad(q^4;q^4)_k\to4^kk!,\\
+(q^{2s};q^4)_k\to4^k(\tfrac s2)_k,\qquad(q^{2s};q^2)_k\to2^k(s)_k .
+\end{gathered}
+\]
+The powers of $2$ cancel, and
+\[
+T_{i,j}(1,s)=A_{i,j}(s).
+\]
+Evaluating \eqref{eq:GH} at $q=1$ and using $\Phi_p(1)=p$ gives $\sum_{i,j}A_{i,j}(s)=p^2H(1)$ with $H(1)\in\Z_{(p)}$, which is \eqref{eq:cor}.
+\end{proof}
+
+\subsection{Weighted congruences}
+Let $\mathcal D=q\,\frac{d}{dq}$. Differentiating \eqref{eq:GH} and using that the derivatives of $H$ at $q=1$ also lie in $\Z_{(p)}$ (the denominator $\Delta$ does not vanish modulo $p$ at $q=1$), we only need the values of $\Phi_p$ and its derivatives at $1$:
+\begin{equation}\label{eq:Phi}
+\Phi_p(1)=p,\qquad\Phi_p'(1)=\frac{p(p-1)}2,\qquad\Phi_p''(1)=\frac{p(p-1)(p-2)}3 .
+\end{equation}
+These follow from $\Phi_p(q)=1+q+\dots+q^{p-1}$. For the $q$-integers we use
+\begin{equation}\label{eq:Dlog}
+\mathcal D\log[d]_q\big|_{q=1}=\frac{d-1}2,\qquad\mathcal D^2\log[d]_q\big|_{q=1}=\frac{d^2-1}{12},
+\end{equation}
+obtained by expanding $[d]_{e^x}=\sum_{k<d}e^{kx}$ to second order in $x$ (note that $\mathcal D=d/dx$ when $q=e^x$).
+
+\begin{corollary}\label{cor:w1}
+Under the hypotheses of Corollary~\ref{cor:p2},
+\begin{equation}\label{eq:w1}
+\sum_{i,j=0}^m(2ij+2i+j)\,A_{i,j}(s)\equiv0\pmod{p^2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Summing \eqref{eq:Dlog} over the $q$-integers in $T_{i,j}$ (together with the factor $q^{2i+2j}$) gives
+\begin{equation}\label{eq:DlogT}
+\mathcal D\log T_{i,j}(q,s)\big|_{q=1}=i+ij+\frac j2 ,
+\end{equation}
+so $\mathcal DG(1)=\sum_{i,j}(i+ij+j/2)A_{i,j}(s)$. On the other hand, by \eqref{eq:GH},
+\[
+\mathcal DG(1)=2\Phi_p(1)\Phi_p'(1)H(1)+\Phi_p(1)^2\,\mathcal DH(1)=p^2(p-1)H(1)+p^2\,\mathcal DH(1)\equiv0\pmod{p^2}.
+\]
+Multiplying by $2$ gives \eqref{eq:w1}.
+\end{proof}
+
+\begin{corollary}\label{cor:w2}
+Let $p\equiv3\pmod4$ be prime with $p\ge7$, and let $m$, $s$ be as in Corollary~\ref{cor:p2}. Then
+\begin{equation}\label{eq:w2}
+\sum_{i,j=0}^m\mathcal P(i,j,s)\,A_{i,j}(s)\equiv0\pmod{p^2},
+\end{equation}
+where
+\[
+\mathcal P(i,j,s)=12i^2j^2+28i^2j+8i^2+16ij^2+12ij-2i+4sj^2-11j^2-4sj-j .
+\]
+\end{corollary}
+
+\begin{proof}
+From the second formula in \eqref{eq:Dlog},
+\[
+12\,\mathcal D^2\log T_{i,j}(q,s)\big|_{q=1}=4i^2j-4i^2+4ij^2-2i+4sj^2-14j^2-4sj-j .
+\]
+Combining this with \eqref{eq:DlogT} and $\mathcal D^2T=T\bigl((\mathcal D\log T)^2+\mathcal D^2\log T\bigr)$ gives $12\,\mathcal D^2G(1)=\sum_{i,j}\mathcal P(i,j,s)A_{i,j}(s)$. On the other hand, by \eqref{eq:GH},
+\[
+\mathcal D^2G=2(\mathcal D\Phi_p)^2H+2\Phi_p(\mathcal D^2\Phi_p)H+4\Phi_p(\mathcal D\Phi_p)(\mathcal DH)+\Phi_p^2\,\mathcal D^2H .
+\]
+At $q=1$ we have $\mathcal D\Phi_p(1)=\Phi_p'(1)$ and $\mathcal D^2\Phi_p(1)=\Phi_p''(1)+\Phi_p'(1)$. For $p\ge7$ the three numbers in \eqref{eq:Phi} are all divisible by $p$, so every term is divisible by $p^2$. Hence $\mathcal D^2G(1)\equiv0\pmod{p^2}$, which proves \eqref{eq:w2}.
+\end{proof}
+
+\begin{remark}\label{rem:p3}
+For $p=3$ the argument fails, because $\Phi_3''(1)=2$ is not divisible by $3$. A direct computation ($m=1$, $s\in\{1,2\}$) shows that \eqref{eq:w2} nevertheless holds for $p=3$: the sum is divisible by $3^4$ in both cases. With this check, Corollary~\ref{cor:w2} holds for every prime $p\equiv3\pmod4$.
+\end{remark}
+
+%======================================================================
+\appendix
+\section{Verification scripts}\label{app:verification}
+%======================================================================
+
+The accompanying repository contains Python scripts that use only the standard library; \texttt{python3 verification/run\_all.py} runs them. They check, in exact rational arithmetic:
+\begin{itemize}[leftmargin=*]
+\item the summations \eqref{eq:qCV}, \eqref{eq:qW}, \eqref{eq:poly} at many rational parameter values, and Lemma~\ref{lem:exact} together with the intermediate identities \eqref{eq:reverse} and \eqref{eq:single} for all odd $n\le23$;
+\item in the cyclotomic field $\Q(\zeta)$, with $a=1+\varepsilon$, $\varepsilon^2=0$: the factorization \eqref{eq:PH}, identity \eqref{eq:shift}, the first-order agreement of $H_m$ and $W_m$, the evaluation \eqref{eq:Wclosed}, the logarithmic-derivative formula for $L_m$ and \eqref{eq:deriv}, for all odd $n\le21$;
+\item Theorems~\ref{thm:3mod4} and~\ref{thm:1mod4} exactly in $\Q[q]/(\Phi_n(q)^2)$ for $3\le n\le13$, with $c$ an indeterminate (after clearing denominators, both sides are polynomials of degree at most $4m$ in $c$, and they are compared at $4m+2$ values of $c$); and, modulo a large prime $\ell\equiv1\pmod n$, for every odd $n\le61$;
+\item the specializations \eqref{eq:ni}, \eqref{eq:c0}, $c=q^s$, Remark~\ref{rem:ni}, and negative controls (the sum is not divisible by $\Phi_n^2$ when $n\equiv1\pmod4$, the term with $L_m$ cannot be dropped, and Ni's sum is not divisible by $\Phi_n^3$);
+\item Corollaries~\ref{cor:p2}, \ref{cor:w1} and~\ref{cor:w2} for all primes $p\equiv3\pmod4$ below $90$ and all admissible $s$; the formulas \eqref{eq:Phi}, \eqref{eq:Dlog}, \eqref{eq:DlogT}; the exact values of $G(1)$, $\mathcal DG(1)$, $\mathcal D^2G(1)$; and Remark~\ref{rem:p3}.
+\end{itemize}
+
+\section*{Declarations}
+\textbf{Author contributions.} Sumit Kumar Jha is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
+\textbf{Funding.} Not applicable.\\
+\textbf{Competing interests.} The author declares no competing interests.\\
+\textbf{Data availability.} No data were generated. Verification scripts are available at \url{https://github.com/ramanujamath/ni-appell-watson-cyclotomic-congruences}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bailey}
+W.~N. Bailey, \emph{Generalized Hypergeometric Series}, Cambridge University Press, Cambridge, 1935.
+
+\bibitem{DLMF}
+\emph{NIST Digital Library of Mathematical Functions}, \S17.7, \url{https://dlmf.nist.gov/17.7} (accessed 12 October 2026).
+
+\bibitem{GR}
+G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia of Mathematics and Its Applications~96, Cambridge University Press, Cambridge, 2004.
+
+\bibitem{Ni}
+H.-X. Ni, Supercongruences arising from truncated Appell series, preprint, arXiv:2607.04583v2, 2026.
+
+\end{thebibliography}
+
+\end{document}
